@@ -66,6 +66,11 @@ describe("checker: references", () => {
         const text = script("\ton enter {\n\t\tgoto node 'NOWHERE'\n\t}\n\ton event Click() {\n\t\tset timer to 1 trigger event NeverHandled\n\t\tgraphical element 'missing' set focus\n\t}\n\tpush button {\n\t\tsize 10,10 at 0,0\n\t\timage 'NoImage' {}\n\t}");
         expect(await codes({ "A.ags": text }, "A.ags")).toEqual(expect.arrayContaining(["unresolved-node", "unresolved-event", "unresolved-control", "unresolved-image"]));
     });
+
+    it("accepts arguments on a timer event, as the ASL reference documents", async () => {
+        const text = script("\ton event Later\n\t\t(\n\t\tn: number,\n\t\twho: text\n\t\t)\n\t{\n\t\tx := n\n\t}\n\ton enter {\n\t\tset timer to 1 trigger event Later(x, 'mary') id into t\n\t\tset timer to 1 trigger event Later(2, 'ann')\n\t}", "variables {\n\tx: number\n\tt: number\n}\n");
+        expect(await codes({ "A.ags": text }, "A.ags")).toEqual([]);
+    });
 });
 
 describe("checker: declarations", () => {
