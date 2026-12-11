@@ -5,7 +5,7 @@
   "syntax": [
    "set timer to Expression trigger event ID [into IntegerVAR]",
    "set timer event ID [( )] to Expression [into IntegerVAR]",
-   "set timer to Expression trigger event ID [( )] [id] [into IntegerVAR]"
+   "set timer to Expression trigger event ID [( [Expression,...] )] [id] [into IntegerVAR]"
   ],
   "defs": {},
   "doc": "Invokes a user-defined timer event after a specified time.",

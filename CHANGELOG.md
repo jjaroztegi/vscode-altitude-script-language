@@ -5,6 +5,7 @@ All notable changes to this extension are documented here.
 ## [Unreleased]
 
 ### Language
+- `set timer to N trigger event E(args)`: arguments to a timer event, as the ASL reference documents (`set timer to 60 trigger event long_extend(60, 'mary') id into xtimer`), are no longer a syntax error.
 - `new T(...)`: the parentheses are constructor arguments, not a type size. `new System::Uri('x')` was a syntax error, and the arguments of `new System::TimeSpan(0, 0, 2)` were dropped.
 
 ### Rules
